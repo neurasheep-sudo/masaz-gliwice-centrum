@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Praca: Masażystka Relaksacyjna | Gliwice Centrum</title>
+    <title>Praca w Studiu Masażu Relaksacyjnego | Gliwice Centrum</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 
         .progress-bar {
             height: 100%;
-            width: 20%;
+            width: 25%;
             background: linear-gradient(90deg, #d4af37, #f3e5ab);
             transition: width 0.3s ease;
         }
@@ -258,8 +258,8 @@
 <div class="quiz-wrapper">
     <div id="quizHeader">
         <span class="top-badge">📍 Gliwice Centrum</span>
-        <h1>Praca w kameralnym studiu masażu relaksacyjnego</h1>
-        <p class="subtitle">Odpowiedz na 4 krótkie pytania – wyślemy szczegóły współpracy, grafik i wyliczenie zarobków na komunikator przed podjęciem decyzji.</p>
+        <h1>Praca w studiu masażu relaksacyjnego</h1>
+        <p class="subtitle">Odpowiedz na 3 krótkie pytania – wyślemy szczegóły współpracy, grafik i wyliczenie zarobków na komunikator przed podjęciem decyzji.</p>
         <div class="progress-container">
             <div id="progressBar" class="progress-bar"></div>
         </div>
@@ -267,59 +267,47 @@
 
     <!-- Krok 1 -->
     <div class="quiz-step active" data-step="1">
-        <div class="step-counter">Pytanie 1 z 5</div>
-        <div class="question-title">Podaj swój wiek:</div>
+        <div class="step-counter">Pytanie 1 z 3</div>
+        <div class="question-title">Gdzie obecnie przebywasz?</div>
         <div class="options-list">
-            <button type="button" class="option-btn" onclick="selectOption('age', '18–22 lata', 2)">18–22 lata</button>
-            <button type="button" class="option-btn" onclick="selectOption('age', '23–28 lat', 2)">23–28 lat</button>
-            <button type="button" class="option-btn" onclick="selectOption('age', '29–35 lat', 2)">29–35 lat</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'Już w Gliwicach', 2)">Już w Gliwicach</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W okolicy (Katowice, Zabrze, Śląsk)', 2)">W okolicy (Katowice, Zabrze, Śląsk)</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W innym mieście (rozważam przyjazd)', 2)">W innym mieście (rozważam przyjazd)</button>
         </div>
     </div>
 
     <!-- Krok 2 -->
     <div class="quiz-step" data-step="2">
-        <div class="step-counter">Pytanie 2 z 5</div>
-        <div class="question-title">Gdzie obecnie przebywasz?</div>
+        <div class="step-counter">Pytanie 2 z 3</div>
+        <div class="question-title">Czy masz doświadczenie w masażu lub branży beauty?</div>
         <div class="options-list">
-            <button type="button" class="option-btn" onclick="selectOption('location', 'Już w Gliwicach', 3)">Już w Gliwicach</button>
-            <button type="button" class="option-btn" onclick="selectOption('location', 'W okolicy (Katowice, Zabrze, Śląsk)', 3)">W okolicy (Katowice, Zabrze, Śląsk)</button>
-            <button type="button" class="option-btn" onclick="selectOption('location', 'W innym mieście (rozważam przyjazd)', 3)">W innym mieście (rozważam przyjazd)</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Brak doświadczenia (szkolenie od zera)', 3)">Brak doświadczenia, chcę nauczyć się od zera</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Tak, mam doświadczenie w tej branży', 3)">Tak, mam doświadczenie w tej branży</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Doświadczenie w klasyku / beauty', 3)">Mam doświadczenie w masażu klasycznym / beauty</button>
         </div>
         <button type="button" class="btn-back" onclick="goToStep(1)">← Wstecz</button>
     </div>
 
     <!-- Krok 3 -->
     <div class="quiz-step" data-step="3">
-        <div class="step-counter">Pytanie 3 z 5</div>
-        <div class="question-title">Czy masz doświadczenie w masażu lub branży beauty?</div>
+        <div class="step-counter">Pytanie 3 z 3</div>
+        <div class="question-title">Jaki grafik pracy najbardziej Ci odpowiada?</div>
         <div class="options-list">
-            <button type="button" class="option-btn" onclick="selectOption('experience', 'Brak doświadczenia (szkolenie od zera)', 4)">Brak doświadczenia, chcę nauczyć się od zera</button>
-            <button type="button" class="option-btn" onclick="selectOption('experience', 'Tak, pracowałam w tej branży', 4)">Tak, pracowałam w tej branży</button>
-            <button type="button" class="option-btn" onclick="selectOption('experience', 'Doświadczenie w klasyku / beauty', 4)">Mam doświadczenie w masażu klasycznym / beauty</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Elastyczny grafik / praca dodatkowa', 4)">Elastyczny grafik (praca dodatkowa / dorywcza)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Pełny wymiar (maksymalne zarobki)', 4)">Pełny wymiar (maksymalne zarobki)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Tylko weekendy lub wieczory', 4)">Tylko weekendy lub godziny wieczorne</button>
         </div>
         <button type="button" class="btn-back" onclick="goToStep(2)">← Wstecz</button>
     </div>
 
-    <!-- Krok 4 -->
+    <!-- Krok 4 (Kontakt) -->
     <div class="quiz-step" data-step="4">
-        <div class="step-counter">Pytanie 4 z 5</div>
-        <div class="question-title">Jaki grafik pracy najbardziej Ci odpowiada?</div>
-        <div class="options-list">
-            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Elastyczny grafik / praca dodatkowa', 5)">Elastyczny grafik (praca dodatkowa / dorywcza)</button>
-            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Pełny wymiar (maksymalne zarobki)', 5)">Pełny wymiar (maksymalne zarobki)</button>
-            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Tylko weekendy lub wieczory', 5)">Tylko weekendy lub godziny wieczorne</button>
-        </div>
-        <button type="button" class="btn-back" onclick="goToStep(3)">← Wstecz</button>
-    </div>
-
-    <!-- Krok 5 (Kontakt) -->
-    <div class="quiz-step" data-step="5">
         <div class="step-counter">Ostatni krok</div>
         <div class="question-title">Gdzie wysłać warunki oraz zdjęcia studia?</div>
         <form id="leadForm" onsubmit="submitQuiz(event)">
             <div class="input-group">
                 <label for="candName">Twoje imię</label>
-                <input type="text" id="candName" class="input-field" placeholder="Np. Alicja" required>
+                <input type="text" id="candName" class="input-field" placeholder="Wpisz swoje imię" required>
             </div>
             <div class="input-group">
                 <label for="candContact">Telegram (@nick) lub numer WhatsApp</label>
@@ -331,16 +319,16 @@
             </label>
             <button type="submit" id="submitBtn" class="btn-submit">Otrzymaj warunki na komunikator</button>
         </form>
-        <p class="privacy-note">100% dyskrecji. Nie dzwonimy bez wcześniejszego ustalenia na czacie.</p>
-        <button type="button" class="btn-back" onclick="goToStep(4)">← Wstecz</button>
+        <p class="privacy-note">Twoje dane są bezpieczne. Nie dzwonimy bez wcześniejszego ustalenia na czacie.</p>
+        <button type="button" class="btn-back" onclick="goToStep(3)">← Wstecz</button>
     </div>
 
     <!-- Ekran sukcesu -->
-    <div class="quiz-step" data-step="6">
+    <div class="quiz-step" data-step="5">
         <div class="success-box">
             <div class="success-icon">✨</div>
             <h2>Zgłoszenie przyjęte!</h2>
-            <p>Menedżerka studia otrzymała już Twoje odpowiedzi i wkrótce napisze do Ciebie na Telegramie lub WhatsAppie ze wszystkimi szczegółami.</p>
+            <p>Zespół studia otrzymał już Twoje odpowiedzi i wkrótce napisze do Ciebie na Telegramie lub WhatsAppie ze wszystkimi szczegółami.</p>
         </div>
     </div>
 </div>
@@ -350,7 +338,6 @@
     const CHAT_ID = '-5510099536';
 
     const answers = {
-        age: '',
         location: '',
         experience: '',
         schedule: ''
@@ -362,8 +349,8 @@
         if (target) target.classList.add('active');
 
         const progress = document.getElementById('progressBar');
-        if (step <= 5) {
-            progress.style.width = `${step * 20}%`;
+        if (step <= 4) {
+            progress.style.width = `${step * 25}%`;
         } else {
             document.getElementById('quizHeader').style.display = 'none';
         }
@@ -390,7 +377,6 @@
             '',
             `👤 <b>Imię:</b> ${escapeHtml(name)}`,
             `📱 <b>Kontakt:</b> ${escapeHtml(contact)}`,
-            `🎂 <b>Wiek:</b> ${escapeHtml(answers.age)}`,
             `📍 <b>Lokalizacja:</b> ${escapeHtml(answers.location)}`,
             `✨ <b>Doświadczenie:</b> ${escapeHtml(answers.experience)}`,
             `🕒 <b>Grafik:</b> ${escapeHtml(answers.schedule)}`
@@ -411,7 +397,7 @@
                 if (typeof fbq === 'function') {
                     fbq('track', 'Lead');
                 }
-                goToStep(6);
+                goToStep(5);
             } else {
                 alert('Błąd wysyłania. Spróbuj ponownie.');
                 btn.disabled = false;
