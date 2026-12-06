@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Praca: Masażystka Relaksacyjna | Gliwice Centrum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0d0e11;
+            --bg-card: #16181d;
+            --bg-option: #1e2128;
+            --gold: #d4af37;
+            --gold-hover: #e5c158;
+            --text-white: #f5f5f7;
+            --text-gray: #a1a1aa;
+            --border: rgba(212, 175, 55, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 65%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .quiz-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 22px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .top-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-gray);
+            margin-bottom: 22px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab);
+            transition: width 0.3s ease;
+        }
+
+        .step-counter {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .quiz-step {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .quiz-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-option);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-white);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover, .option-btn:active {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .option-btn::after {
+            content: '→';
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: var(--bg-option);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 100%);
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: filter 0.2s;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-top: 16px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .privacy-note {
+            font-size: 11px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.4;
+        }
+
+        .success-box {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .success-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .success-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-wrapper">
+    <div id="quizHeader">
+        <span class="top-badge">📍 Gliwice Centrum</span>
+        <h1>Praca w kameralnym studiu masażu relaksacyjnego</h1>
+        <p class="subtitle">Odpowiedz na 4 krótkie pytania – wyślemy szczegóły współpracy, grafik i wyliczenie zarobków na komunikator przed podjęciem decyzji.</p>
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Krok 1 -->
+    <div class="quiz-step active" data-step="1">
+        <div class="step-counter">Pytanie 1 z 5</div>
+        <div class="question-title">Podaj swój wiek:</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('age', '18–22 lata', 2)">18–22 lata</button>
+            <button type="button" class="option-btn" onclick="selectOption('age', '23–28 lat', 2)">23–28 lat</button>
+            <button type="button" class="option-btn" onclick="selectOption('age', '29–35 lat', 2)">29–35 lat</button>
+        </div>
+    </div>
+
+    <!-- Krok 2 -->
+    <div class="quiz-step" data-step="2">
+        <div class="step-counter">Pytanie 2 z 5</div>
+        <div class="question-title">Gdzie obecnie przebywasz?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('location', 'Już w Gliwicach', 3)">Już w Gliwicach</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W okolicy (Katowice, Zabrze, Śląsk)', 3)">W okolicy (Katowice, Zabrze, Śląsk)</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W innym mieście (rozważam przyjazd)', 3)">W innym mieście (rozważam przyjazd)</button>
+        </div>
+        <button type="button" class="btn-back" onclick="goToStep(1)">← Wstecz</button>
+    </div>
+
+    <!-- Krok 3 -->
+    <div class="quiz-step" data-step="3">
+        <div class="step-counter">Pytanie 3 z 5</div>
+        <div class="question-title">Czy masz doświadczenie w masażu lub branży beauty?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Brak doświadczenia (szkolenie od zera)', 4)">Brak doświadczenia, chcę nauczyć się od zera</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Tak, pracowałam w tej branży', 4)">Tak, pracowałam w tej branży</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Doświadczenie w klasyku / beauty', 4)">Mam doświadczenie w masażu klasycznym / beauty</button>
+        </div>
+        <button type="button" class="btn-back" onclick="goToStep(2)">← Wstecz</button>
+    </div>
+
+    <!-- Krok 4 -->
+    <div class="quiz-step" data-step="4">
+        <div class="step-counter">Pytanie 4 z 5</div>
+        <div class="question-title">Jaki grafik pracy najbardziej Ci odpowiada?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Elastyczny grafik / praca dodatkowa', 5)">Elastyczny grafik (praca dodatkowa / dorywcza)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Pełny wymiar (maksymalne zarobki)', 5)">Pełny wymiar (maksymalne zarobki)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Tylko weekendy lub wieczory', 5)">Tylko weekendy lub godziny wieczorne</button>
+        </div>
+        <button type="button" class="btn-back" onclick="goToStep(3)">← Wstecz</button>
+    </div>
+
+    <!-- Krok 5 (Kontakt) -->
+    <div class="quiz-step" data-step="5">
+        <div class="step-counter">Ostatni krok</div>
+        <div class="question-title">Gdzie wysłać warunki oraz zdjęcia studia?</div>
+        <form id="leadForm" onsubmit="submitQuiz(event)">
+            <div class="input-group">
+                <label for="candName">Twoje imię</label>
+                <input type="text" id="candName" class="input-field" placeholder="Np. Alicja" required>
+            </div>
+            <div class="input-group">
+                <label for="candContact">Telegram (@nick) lub numer WhatsApp</label>
+                <input type="text" id="candContact" class="input-field" placeholder="@username lub +48 ..." required>
+            </div>
+            <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 11px; color: #a1a1aa; margin: 12px 0 14px; cursor: pointer; line-height: 1.4;">
+                <input type="checkbox" required style="margin-top: 2px; accent-color: #d4af37; min-width: 15px; height: 15px; cursor: pointer;">
+                <span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu w sprawie rekrutacji (zgodnie z RODO).</span>
+            </label>
+            <button type="submit" id="submitBtn" class="btn-submit">Otrzymaj warunki na komunikator</button>
+        </form>
+        <p class="privacy-note">100% dyskrecji. Nie dzwonimy bez wcześniejszego ustalenia na czacie.</p>
+        <button type="button" class="btn-back" onclick="goToStep(4)">← Wstecz</button>
+    </div>
+
+    <!-- Ekran sukcesu -->
+    <div class="quiz-step" data-step="6">
+        <div class="success-box">
+            <div class="success-icon">✨</div>
+            <h2>Zgłoszenie przyjęte!</h2>
+            <p>Menedżerka studia otrzymała już Twoje odpowiedzi i wkrótce napisze do Ciebie na Telegramie lub WhatsAppie ze wszystkimi szczegółami.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const BOT_TOKEN = '9027792138:AAGBNeuC5z7bPdb7eOcioUEhOTcAKJJOjeI';
+    const CHAT_ID = '-5510099536';
+
+    const answers = {
+        age: '',
+        location: '',
+        experience: '',
+        schedule: ''
+    };
+
+    function goToStep(step) {
+        document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+        const target = document.querySelector(`.quiz-step[data-step="${step}"]`);
+        if (target) target.classList.add('active');
+
+        const progress = document.getElementById('progressBar');
+        if (step <= 5) {
+            progress.style.width = `${step * 20}%`;
+        } else {
+            document.getElementById('quizHeader').style.display = 'none';
+        }
+    }
+
+    function selectOption(key, value, nextStep) {
+        answers[key] = value;
+        goToStep(nextStep);
+    }
+
+    async function submitQuiz(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const name = document.getElementById('candName').value.trim();
+        const contact = document.getElementById('candContact').value.trim();
+
+        if (!name || !contact) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Wysyłanie...';
+
+        const message = [
+            '🔥 <b>Nowe zgłoszenie do pracy (Gliwice)</b>',
+            '',
+            `👤 <b>Imię:</b> ${escapeHtml(name)}`,
+            `📱 <b>Kontakt:</b> ${escapeHtml(contact)}`,
+            `🎂 <b>Wiek:</b> ${escapeHtml(answers.age)}`,
+            `📍 <b>Lokalizacja:</b> ${escapeHtml(answers.location)}`,
+            `✨ <b>Doświadczenie:</b> ${escapeHtml(answers.experience)}`,
+            `🕒 <b>Grafik:</b> ${escapeHtml(answers.schedule)}`
+        ].join('\n');
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            if (response.ok) {
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead');
+                }
+                goToStep(6);
+            } else {
+                alert('Błąd wysyłania. Spróbuj ponownie.');
+                btn.disabled = false;
+                btn.textContent = 'Otrzymaj warunki na komunikator';
+            }
+        } catch (err) {
+            alert('Błąd połączenia. Sprawdź internet i spróbuj ponownie.');
+            btn.disabled = false;
+            btn.textContent = 'Otrzymaj warunki na komunikator';
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+
+</body>
+</html>
