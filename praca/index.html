@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Praca w Studiu Masażu Relaksacyjnego | Gliwice Centrum</title>
+    <title>Praca w Studiu Masażu | Gliwice Centrum</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -68,14 +68,29 @@
             font-family: 'Playfair Display', serif;
             font-size: 24px;
             line-height: 1.25;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .filter-notice {
+            background: rgba(185, 28, 56, 0.14);
+            border: 1px solid rgba(220, 60, 85, 0.42);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-white);
+        }
+
+        .filter-notice strong {
+            color: #f3e5ab;
         }
 
         .subtitle {
             font-size: 13px;
             line-height: 1.5;
             color: var(--text-gray);
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .progress-container {
@@ -258,7 +273,11 @@
 <div class="quiz-wrapper">
     <div id="quizHeader">
         <span class="top-badge">📍 Gliwice Centrum</span>
-        <h1>Praca w studiu masażu relaksacyjnego</h1>
+        <h1>Praca dla masażystki w ekskluzywnym studiu</h1>
+        <div class="filter-notice">
+            <strong>Kogo szukamy?</strong> Poszukujemy wyłącznie <strong>otwartych masażystek (kobiet)</strong> do kameralnego, kobiecego zespołu w centrum Gliwic.<br>
+            Specjalizujemy się w <strong>masażu relaksacyjnym oraz sensualnym (body-to-body)</strong>. Doświadczenie nie jest wymagane – zapewniamy pełne wdrożenie, wysokie wypłaty co tydzień oraz pełną dyskrecję.
+        </div>
         <p class="subtitle">Odpowiedz na 3 krótkie pytania – wyślemy szczegóły współpracy, grafik i wyliczenie zarobków na komunikator przed podjęciem decyzji.</p>
         <div class="progress-container">
             <div id="progressBar" class="progress-bar"></div>
@@ -334,9 +353,6 @@
 </div>
 
 <script>
-    const BOT_TOKEN = '9027792138:AAGBNeuC5z7bPdb7eOcioUEhOTcAKJJOjeI';
-    const CHAT_ID = '-1005722881379';
-
     const answers = {
         location: '',
         experience: '',
@@ -383,17 +399,15 @@
         ].join('\n');
 
         try {
-            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            const response = await fetch('send.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: CHAT_ID,
-                    text: message,
-                    parse_mode: 'HTML'
-                })
+                body: JSON.stringify({ text: message })
             });
 
-            if (response.ok) {
+            const result = await response.json();
+
+            if (response.ok && result.ok) {
                 if (typeof fbq === 'function') {
                     fbq('track', 'Lead');
                 }
