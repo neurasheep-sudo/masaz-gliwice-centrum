@@ -1,594 +1,435 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQZBDTY1PG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-JQZBDTY1PG');
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Masażu Relaksacyjnego Duet | Gliwice Centrum</title>
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <meta name="description" content="Profesjonalny salon masażu relaksacyjnego w Gliwicach przy ul. Zwycięstwa 28. Regeneracja, aromaterapia, wyciszenie. Zarezerwuj sesję.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Praca w Studiu Masażu | Gliwice Centrum</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0c0e12;
-            --card-bg: #14171f;
-            --card-hover: #1a1e29;
+            --bg-main: #0d0e11;
+            --bg-card: #16181d;
+            --bg-option: #1e2128;
             --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --text-light: #f8fafc;
-            --text-dim: #94a3b8;
-            --border: rgba(212, 175, 55, 0.18);
-            --border-subtle: rgba(255, 255, 255, 0.06);
+            --gold-hover: #e5c158;
+            --text-white: #f5f5f7;
+            --text-gray: #a1a1aa;
+            --border: rgba(212, 175, 55, 0.22);
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-light);
-            line-height: 1.6;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 65%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
+        .quiz-wrapper {
             width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 20px;
+            max-width: 480px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 22px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
         }
 
-        /* Шапка */
-        header {
-            padding: 18px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            background: rgba(12, 14, 18, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-transform: uppercase;
-        }
-
-        .logo span {
-            color: var(--gold);
-        }
-
-        .header-btn {
-            background: transparent;
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 8px 18px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .header-btn:hover {
-            background: var(--gold);
-            color: #000;
-        }
-
-        /* Главный экран */
-        .hero {
-            padding: 70px 0 45px;
-            text-align: center;
-            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.07) 0%, transparent 70%);
-        }
-
-        .badge-gold {
+        .top-badge {
             display: inline-block;
             font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--gold);
             font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 20px;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid var(--border);
-            margin-bottom: 16px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            line-height: 1.25;
-            margin-bottom: 16px;
-            color: #ffffff;
-        }
-
-        .hero p {
-            font-size: 15px;
-            color: var(--text-dim);
-            max-width: 620px;
-            margin: 0 auto 30px;
-            line-height: 1.7;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 28px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .btn-wa {
-            background-color: #25d366;
-            color: #ffffff;
-            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.25);
-        }
-
-        .btn-wa:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.35);
-        }
-
-        .btn-call {
-            background-color: transparent;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
             color: var(--gold);
-            border: 1px solid var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
         }
 
-        .btn-call:hover {
-            background-color: var(--gold);
-            color: #000000;
-            transform: translateY(-2px);
-        }
-
-        /* Заголовки секций */
-        .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .section-title h2 {
+        h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 28px;
-            color: #ffffff;
+            font-size: 24px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .filter-notice {
+            background: rgba(185, 28, 56, 0.14);
+            border: 1px solid rgba(220, 60, 85, 0.42);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-white);
+        }
+
+        .filter-notice strong {
+            color: #f3e5ab;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 25%;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab);
+            transition: width 0.3s ease;
+        }
+
+        .step-counter {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             margin-bottom: 8px;
         }
 
-        .section-title p {
-            color: var(--text-dim);
-            font-size: 14px;
-        }
-
-        /* Премиум карточки услуг */
-        .services {
-            padding: 60px 0;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .card {
-            background: linear-gradient(145deg, #161922 0%, #101218 100%);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            border-color: var(--gold);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .card.featured {
-            border-color: var(--gold);
-            background: linear-gradient(145deg, #1b1c24 0%, #12141c 100%);
-        }
-
-        .badge-card {
-            position: absolute;
-            top: -11px;
-            right: 22px;
-            background: var(--gold);
-            color: #000;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .card-top h3 {
-            font-size: 19px;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
-
-        .card-top p {
-            color: var(--text-dim);
-            font-size: 13.5px;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-
-        .card-bottom {
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .price-box .time {
-            display: block;
-            font-size: 12px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .price-box .price {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .btn-card-book {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--gold);
-            border: 1px solid var(--border);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 13px;
+        .question-title {
+            font-size: 17px;
             font-weight: 600;
-            text-decoration: none;
-            transition: all 0.25s ease;
+            margin-bottom: 16px;
+            line-height: 1.4;
         }
 
-        .btn-card-book:hover {
-            background: var(--gold);
-            color: #000;
+        .quiz-step {
+            display: none;
+            animation: fadeIn 0.25s ease;
         }
 
-        /* Премиум Галерея Интерьера */
-        .section-gallery {
-            padding: 60px 0;
+        .quiz-step.active {
+            display: block;
         }
 
-        .gallery-wrap {
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 10px;
         }
 
-        /* Верхнее широкое фото (Рецепция) */
-        .gallery-hero {
+        .option-btn {
             width: 100%;
-            height: 340px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            position: relative;
-        }
-
-        .gallery-hero img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .gallery-hero:hover img {
-            transform: scale(1.02);
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 16px;
-            left: 20px;
-            background: rgba(12, 14, 18, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
+            text-align: left;
+            background: var(--bg-option);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-white);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
             font-weight: 500;
-            color: #fff;
-            backdrop-filter: blur(6px);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* Нижний ряд: 4 вертикальных фото */
-        .gallery-subgrid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+        .option-btn:hover, .option-btn:active {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.12);
         }
 
-        .gallery-card {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            background: var(--card-bg);
-            aspect-ratio: 3 / 4; /* Сохраняет естественную вертикаль интерьера */
-            position: relative;
+        .option-btn::after {
+            content: '→';
+            color: var(--gold);
+            font-weight: 700;
         }
 
-        .gallery-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
             display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .gallery-card:hover img {
-            transform: scale(1.04);
-        }
-
-        /* Локация */
-        .location {
-            padding: 55px 0 65px;
-            background: linear-gradient(180deg, transparent 0%, rgba(20, 23, 31, 0.6) 100%);
-            border-top: 1px solid var(--border-subtle);
-            text-align: center;
-        }
-
-        footer {
-            padding: 30px 0;
-            border-top: 1px solid var(--border-subtle);
-            text-align: center;
             font-size: 12px;
-            color: var(--text-dim);
+            color: var(--text-gray);
+            margin-bottom: 6px;
         }
 
-        footer a {
-            color: var(--text-dim);
+        .input-field {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: var(--bg-option);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 100%);
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: filter 0.2s;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-top: 16px;
+            cursor: pointer;
             text-decoration: underline;
         }
 
-        /* Адаптив под смартфоны */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 27px; }
-            .cta-buttons { flex-direction: column; }
-            .btn { width: 100%; }
+        .privacy-note {
+            font-size: 11px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.4;
+        }
 
-            .services-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
+        .success-box {
+            text-align: center;
+            padding: 20px 10px;
+        }
 
-            .gallery-hero {
-                height: 220px;
-            }
+        .success-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
 
-            /* Слайдер на телефонах для 4 фото комнат */
-            .gallery-subgrid {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                gap: 12px;
-                padding-bottom: 10px;
-                margin-left: -20px;
-                margin-right: -20px;
-                padding-left: 20px;
-                padding-right: 20px;
-                -webkit-overflow-scrolling: touch;
-            }
+        .success-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
 
-            .gallery-subgrid::-webkit-scrollbar {
-                display: none;
-            }
-
-            .gallery-card {
-                flex: 0 0 65%;
-                scroll-snap-align: center;
-            }
+        .success-box p {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="container header-wrap">
-            <div class="logo">DUET<span>.STUDIO</span></div>
-            <a href="tel:+48502855086" class="header-btn">Zadzwoń</a>
+<div class="quiz-wrapper">
+    <div id="quizHeader">
+        <span class="top-badge">📍 Gliwice Centrum</span>
+        <h1>Praca dla masażystki w ekskluzywnym studiu</h1>
+        <div class="filter-notice">
+            <strong>Kogo szukamy?</strong> Poszukujemy wyłącznie <strong>otwartych masażystek (kobiet)</strong> do kameralnego, kobiecego zespołu w centrum Gliwic.<br>
+            Specjalizujemy się w <strong>masażu relaksacyjnym oraz sensualnym (body-to-body)</strong>. Doświadczenie nie jest wymagane – zapewniamy pełne wdrożenie, wysokie wypłaty co tydzień oraz pełną dyskrecję.
         </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="container">
-                <span class="badge-gold">Centrum Gliwic • ul. Zwycięstwa 28</span>
-                <h1>Studio Masażu Relaksacyjnego</h1>
-                <p>Oderwij się od codziennego zgiełku. Zapewniamy profesjonalne sesje odprężające, aromaterapię oraz autorskie rytuały w atmosferze wyciszenia i pełnej dyskrecji.</p>
-                <div class="cta-buttons">
-                    <a href="https://wa.me/48502855086?text=Dzie%C5%84%20dobry,%20chcia%C5%82bym%20zarezerwowa%C4%87%20sesj%C4%99%20relaksacyjn%C4%85" class="btn btn-wa" target="_blank">Rezerwacja przez WhatsApp</a>
-                    <a href="tel:+48502855086" class="btn btn-call">Zadzwoń: +48 502 855 086</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="services">
-            <div class="container">
-                <div class="section-title">
-                    <span class="badge-gold">Oferta Salonu</span>
-                    <h2>Wybrane Sesje Relaksacyjne</h2>
-                    <p>Zadbaj o regenerację mięśni i wewnętrzny spokój</p>
-                </div>
-                <div class="services-grid">
-                    <div class="card">
-                        <div class="card-top">
-                            <h3>Ekspresowy Masaż Relaksacyjny</h3>
-                            <p>Skoncentrowana sesja redukująca napięcie karku, pleców i ramion. Idealne rozwiązanie na szybką przerwę w ciągu intensywnego dnia.</p>
-                        </div>
-                        <div class="card-bottom">
-                            <div class="price-box">
-                                <span class="time">Czas: 30 minut</span>
-                                <span class="price">200 zł</span>
-                            </div>
-                            <a href="https://wa.me/48502855086?text=Dzie%C5%84%20dobry,%20chcia%C5%82bym%20zarezerwowa%C4%87%20Masa%C5%BC%20Ekspresowy%20(30%20min)" class="btn-card-book" target="_blank">Rezerwuj</a>
-                        </div>
-                    </div>
-
-                    <div class="card featured">
-                        <span class="badge-card">Bestseller</span>
-                        <div class="card-top">
-                            <h3>Klasyczny Masaż Całego Ciała</h3>
-                            <p>Kompleksowy rytuał relaksacyjny oparty na płynnych technikach manualnych i naturalnych olejkach. Przywraca równowagę i głęboki spokój.</p>
-                        </div>
-                        <div class="card-bottom">
-                            <div class="price-box">
-                                <span class="time">Czas: 60 minut</span>
-                                <span class="price">300 zł</span>
-                            </div>
-                            <a href="https://wa.me/48502855086?text=Dzie%C5%84%20dobry,%20chcia%C5%82bym%20zarezerwowa%C4%87%20Masa%C5%BC%20Klasyczny%20(60%20min)" class="btn-card-book" target="_blank">Rezerwuj</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-top">
-                            <h3>Rytuał Aromaterapeutyczny</h3>
-                            <p>Wyciszająca sesja z użyciem podgrzewanych olejków eterycznych w nastrojowym świetle świec. Głębokie odprężenie dla zmysłów.</p>
-                        </div>
-                        <div class="card-bottom">
-                            <div class="price-box">
-                                <span class="time">Czas: 60 minut</span>
-                                <span class="price">350 zł</span>
-                            </div>
-                            <a href="https://wa.me/48502855086?text=Dzie%C5%84%20dobry,%20chcia%C5%82bym%20zarezerwowa%C4%87%20Rytua%C5%82%20Aromaterapeutyczny%20(60%20min)" class="btn-card-book" target="_blank">Rezerwuj</a>
-                        </div>
-                    </div>
-
-                    <div class="card featured">
-                        <span class="badge-card">Premium</span>
-                        <div class="card-top">
-                            <h3>Sesja w Duecie (Na 4 Ręce)</h3>
-                            <p>Zsynchronizowana technika masażu prowadzona jednocześnie przez dwie wykwalifikowane masażystki. Podwójna intensywność doznań.</p>
-                        </div>
-                        <div class="card-bottom">
-                            <div class="price-box">
-                                <span class="time">Czas: 60 minut</span>
-                                <span class="price">550 zł</span>
-                            </div>
-                            <a href="https://wa.me/48502855086?text=Dzie%C5%84%20dobry,%20chcia%C5%82bym%20zarezerwowa%C4%87%20Masa%C5%BC%20w%20Duecie%20(60%20min)" class="btn-card-book" target="_blank">Rezerwuj</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-gallery">
-            <div class="container">
-                <div class="section-title">
-                    <span class="badge-gold">Nasz Gabinet</span>
-                    <h2>Dyskretna Przestrzeń i Komfort</h2>
-                    <p>Nowoczesne, nastrojowe wnętrza w ścisłym centrum Gliwic</p>
-                </div>
-                <div class="gallery-wrap">
-                    <div class="gallery-hero">
-                        <img src="img/gallery-1.jpg" alt="Recepcja Duet Studio Gliwice" loading="lazy">
-                        <div class="gallery-caption">Strefa Powitalna Salonu</div>
-                    </div>
-
-                    <div class="gallery-subgrid">
-                        <div class="gallery-card"><img src="img/gallery-2.jpg" alt="Gabinet masażu z nastrojowym światłem" loading="lazy"></div>
-                        <div class="gallery-card"><img src="img/gallery-3.jpg" alt="Prywatna strefa prysznicowa" loading="lazy"></div>
-                        <div class="gallery-card"><img src="img/gallery-4.jpg" alt="Strefa wypoczynku" loading="lazy"></div>
-                        <div class="gallery-card"><img src="img/gallery-5.jpg" alt="Klimatyczne oświetlenie i świece" loading="lazy"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="location">
-            <div class="container">
-                <span class="badge-gold">Lokalizacja i Prywatność</span>
-                <h2>Centrum Gliwic</h2>
-                <p style="color: var(--text-dim); max-width: 680px; margin: 12px auto; font-size: 14.5px;">Nasz gabinet mieści się przy <strong>ul. Zwycięstwa 28</strong>. Dla wygody naszych gości zapewniamy bezpłatny, dyskretny parking na zamykanej posesji oraz gwarancję pełnej prywatności.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>© 2026 Duet Studio Gliwice. Wszelkie prawa zastrzeżone.</p>
-            <p style="margin-top: 10px;">
-                <a href="polityka-prywatnosci.html">Polityka Prywatności</a> | <a href="regulamin.html">Regulamin Rezerwacji</a>
-            </p>
+        <p class="subtitle">Odpowiedz na 3 krótkie pytania – wyślemy szczegóły współpracy, grafik i wyliczenie zarobków na komunikator przed podjęciem decyzji.</p>
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
         </div>
-    </footer>
+    </div>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        // Трекинг кликов по звонку
-        document.querySelectorAll('a[href^="tel:"]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (typeof gtag === 'function') {
-              gtag('event', 'contact_call_click', {
-                event_category: 'Lead',
-                event_label: 'Phone Call Click'
-              });
-            }
-          });
-        });
+    <!-- Krok 1 -->
+    <div class="quiz-step active" data-step="1">
+        <div class="step-counter">Pytanie 1 z 3</div>
+        <div class="question-title">Gdzie obecnie przebywasz?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('location', 'Już w Gliwicach', 2)">Już w Gliwicach</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W okolicy (Katowice, Zabrze, Śląsk)', 2)">W okolicy (Katowice, Zabrze, Śląsk)</button>
+            <button type="button" class="option-btn" onclick="selectOption('location', 'W innym mieście (rozważam przyjazd)', 2)">W innym mieście (rozważam przyjazd)</button>
+        </div>
+    </div>
 
-        // Трекинг кликов по WhatsApp
-        document.querySelectorAll('a[href*="wa.me"]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (typeof gtag === 'function') {
-              gtag('event', 'contact_wa_click', {
-                event_category: 'Lead',
-                event_label: 'WhatsApp Click'
-              });
+    <!-- Krok 2 -->
+    <div class="quiz-step" data-step="2">
+        <div class="step-counter">Pytanie 2 z 3</div>
+        <div class="question-title">Czy masz doświadczenie w masażu lub branży beauty?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Brak doświadczenia (szkolenie od zera)', 3)">Brak doświadczenia, chcę nauczyć się od zera</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Tak, mam doświadczenie w tej branży', 3)">Tak, mam doświadczenie w tej branży</button>
+            <button type="button" class="option-btn" onclick="selectOption('experience', 'Doświadczenie w klasyku / beauty', 3)">Mam doświadczenie w masażu klasycznym / beauty</button>
+        </div>
+        <button type="button" class="btn-back" onclick="goToStep(1)">← Wstecz</button>
+    </div>
+
+    <!-- Krok 3 -->
+    <div class="quiz-step" data-step="3">
+        <div class="step-counter">Pytanie 3 z 3</div>
+        <div class="question-title">Jaki grafik pracy najbardziej Ci odpowiada?</div>
+        <div class="options-list">
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Elastyczny grafik / praca dodatkowa', 4)">Elastyczny grafik (praca dodatkowa / dorywcza)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Pełny wymiar (maksymalne zarobki)', 4)">Pełny wymiar (maksymalne zarobki)</button>
+            <button type="button" class="option-btn" onclick="selectOption('schedule', 'Tylko weekendy lub wieczory', 4)">Tylko weekendy lub godziny wieczorne</button>
+        </div>
+        <button type="button" class="btn-back" onclick="goToStep(2)">← Wstecz</button>
+    </div>
+
+    <!-- Krok 4 (Kontakt) -->
+    <div class="quiz-step" data-step="4">
+        <div class="step-counter">Ostatni krok</div>
+        <div class="question-title">Gdzie wysłać warunki oraz zdjęcia studia?</div>
+        <form id="leadForm" onsubmit="submitQuiz(event)">
+            <div class="input-group">
+                <label for="candName">Twoje imię</label>
+                <input type="text" id="candName" class="input-field" placeholder="Wpisz swoje imię" required>
+            </div>
+            <div class="input-group">
+                <label for="candContact">Telegram (@nick) lub numer WhatsApp</label>
+                <input type="text" id="candContact" class="input-field" placeholder="@username lub +48 ..." required>
+            </div>
+            <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 11px; color: #a1a1aa; margin: 12px 0 14px; cursor: pointer; line-height: 1.4;">
+                <input type="checkbox" required style="margin-top: 2px; accent-color: #d4af37; min-width: 15px; height: 15px; cursor: pointer;">
+                <span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu w sprawie rekrutacji (zgodnie z RODO).</span>
+            </label>
+            <button type="submit" id="submitBtn" class="btn-submit">Otrzymaj warunki na komunikator</button>
+        </form>
+        <p class="privacy-note">Twoje dane są bezpieczne. Nie dzwonimy bez wcześniejszego ustalenia na czacie.</p>
+        <button type="button" class="btn-back" onclick="goToStep(3)">← Wstecz</button>
+    </div>
+
+    <!-- Ekran sukcesu -->
+    <div class="quiz-step" data-step="5">
+        <div class="success-box">
+            <div class="success-icon">✨</div>
+            <h2>Zgłoszenie przyjęte!</h2>
+            <p>Zespół studia otrzymał już Twoje odpowiedzi i wkrótce napisze do Ciebie na Telegramie lub WhatsAppie ze wszystkimi szczegółami.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const answers = {
+        location: '',
+        experience: '',
+        schedule: ''
+    };
+
+    function goToStep(step) {
+        document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+        const target = document.querySelector(`.quiz-step[data-step="${step}"]`);
+        if (target) target.classList.add('active');
+
+        const progress = document.getElementById('progressBar');
+        if (step <= 4) {
+            progress.style.width = `${step * 25}%`;
+        } else {
+            document.getElementById('quizHeader').style.display = 'none';
+        }
+    }
+
+    function selectOption(key, value, nextStep) {
+        answers[key] = value;
+        goToStep(nextStep);
+    }
+
+    async function submitQuiz(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const name = document.getElementById('candName').value.trim();
+        const contact = document.getElementById('candContact').value.trim();
+
+        if (!name || !contact) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Wysyłanie...';
+
+        const message = [
+            '🔥 <b>Nowe zgłoszenie do pracy (Gliwice)</b>',
+            '',
+            `👤 <b>Imię:</b> ${escapeHtml(name)}`,
+            `📱 <b>Kontakt:</b> ${escapeHtml(contact)}`,
+            `📍 <b>Lokalizacja:</b> ${escapeHtml(answers.location)}`,
+            `✨ <b>Doświadczenie:</b> ${escapeHtml(answers.experience)}`,
+            `🕒 <b>Grafik:</b> ${escapeHtml(answers.schedule)}`
+        ].join('\n');
+
+        try {
+            const response = await fetch('send.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: message })
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.ok) {
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead');
+                }
+                goToStep(5);
+            } else {
+                alert('Błąd wysyłania. Spróbuj ponownie.');
+                btn.disabled = false;
+                btn.textContent = 'Otrzymaj warunki na komunikator';
             }
-          });
-        });
-      });
-    </script>
+        } catch (err) {
+            alert('Błąd połączenia. Sprawdź internet i spróbuj ponownie.');
+            btn.disabled = false;
+            btn.textContent = 'Otrzymaj warunki na komunikator';
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+
 </body>
 </html>
